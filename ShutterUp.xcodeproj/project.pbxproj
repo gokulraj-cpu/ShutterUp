@@ -1,0 +1,270 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		BBB00001 /* AppDelegate.swift in Sources */        = {isa = PBXBuildFile; fileRef = BBB00010; };
+		BBB00002 /* shutter.html in Resources */           = {isa = PBXBuildFile; fileRef = BBB00011; };
+		BBB00003 /* main.swift in Sources */               = {isa = PBXBuildFile; fileRef = BBB00013; };
+		BBB00004 /* nameboard.png in Resources */          = {isa = PBXBuildFile; fileRef = BBB00014; };
+		BBB00005 /* shutter_sound.mp3 in Resources */      = {isa = PBXBuildFile; fileRef = BBB00015; };
+		BBB00006 /* PreferencesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB00016; };
+		BBB00007 /* LoginItemManager.swift in Sources */   = {isa = PBXBuildFile; fileRef = BBB00017; };
+		BBB00008 /* OnboardingView.swift in Sources */     = {isa = PBXBuildFile; fileRef = BBB00018; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		BBB00010 /* AppDelegate.swift */        = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift;        sourceTree = "<group>"; };
+		BBB00011 /* shutter.html */             = {isa = PBXFileReference; lastKnownFileType = text.html;        path = shutter.html;             sourceTree = "<group>"; };
+		BBB00012 /* Info.plist */               = {isa = PBXFileReference; lastKnownFileType = text.plist.xml;   path = Info.plist;               sourceTree = "<group>"; };
+		BBB00013 /* main.swift */               = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift;               sourceTree = "<group>"; };
+		BBB00014 /* nameboard.png */            = {isa = PBXFileReference; lastKnownFileType = image.png;        path = nameboard.png;            sourceTree = "<group>"; };
+		BBB00015 /* shutter_sound.mp3 */        = {isa = PBXFileReference; lastKnownFileType = audio.mpeg;       path = shutter_sound.mp3;        sourceTree = "<group>"; };
+		BBB00016 /* PreferencesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesManager.swift; sourceTree = "<group>"; };
+		BBB00017 /* LoginItemManager.swift */   = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemManager.swift;   sourceTree = "<group>"; };
+		BBB00018 /* OnboardingView.swift */     = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift;     sourceTree = "<group>"; };
+		BBB00020 /* ShutterUp.app */            = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShutterUp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		BBB00030 = {
+			isa = PBXGroup;
+			children = (
+				BBB00031 /* ShutterUp */,
+				BBB00032 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BBB00031 /* ShutterUp */ = {
+			isa = PBXGroup;
+			children = (
+				BBB00013 /* main.swift */,
+				BBB00010 /* AppDelegate.swift */,
+				BBB00016 /* PreferencesManager.swift */,
+				BBB00017 /* LoginItemManager.swift */,
+				BBB00018 /* OnboardingView.swift */,
+				BBB00011 /* shutter.html */,
+				BBB00014 /* nameboard.png */,
+				BBB00015 /* shutter_sound.mp3 */,
+				BBB00012 /* Info.plist */,
+			);
+			path = ShutterUp;
+			sourceTree = "<group>";
+		};
+		BBB00032 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BBB00020 /* ShutterUp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BBB00040 /* ShutterUp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BBB00060;
+			buildPhases = (
+				BBB00041 /* Sources */,
+				BBB00042 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = ShutterUp;
+			productName = ShutterUp;
+			productReference = BBB00020;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BBB00050 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 2640;
+			};
+			buildConfigurationList = BBB00051;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = ( en, Base );
+			mainGroup = BBB00030;
+			productRefGroup = BBB00032;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = ( BBB00040 );
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BBB00042 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BBB00002 /* shutter.html in Resources */,
+				BBB00004 /* nameboard.png in Resources */,
+				BBB00005 /* shutter_sound.mp3 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BBB00041 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BBB00001 /* AppDelegate.swift in Sources */,
+				BBB00003 /* main.swift in Sources */,
+				BBB00006 /* PreferencesManager.swift in Sources */,
+				BBB00007 /* LoginItemManager.swift in Sources */,
+				BBB00008 /* OnboardingView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		BBB00052 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		BBB00053 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BBB00061 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				INFOPLIST_FILE = ShutterUp/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gokul.ShutterUp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		BBB00062 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				INFOPLIST_FILE = ShutterUp/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gokul.ShutterUp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		BBB00051 = {
+			isa = XCConfigurationList;
+			buildConfigurations = ( BBB00052, BBB00053 );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BBB00060 = {
+			isa = XCConfigurationList;
+			buildConfigurations = ( BBB00061, BBB00062 );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BBB00050;
+}

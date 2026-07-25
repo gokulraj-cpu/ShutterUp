@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShutterUp</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; }
+
+.stage {
+  width: 100vw; height: 100vh;
+  position: relative; overflow: hidden;
+}
+
+.nameboard {
+  position: absolute; top: 0; left: 0; right: 0;
+  z-index: 30; overflow: hidden; transition: none;
+}
+.nameboard img { display: block; width: 100%; height: auto; }
+
+.shutter-wrap {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 20; will-change: transform;
+  transform-origin: top center; transform: translateY(0%);
+}
+#slatsContainer { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="nameboard" id="nameboard">
+    <img src="nameboard.png" alt="nameboard">
+  </div>
+  <div class="shutter-wrap" id="shutter">
+    <div id="slatsContainer"></div>
+  </div>
+</div>
+
+<script>
+// ── Helpers ────────────────────────────────────────────────────────────────
+function rnd(a,b)    { return a + Math.random()*(b-a); }
+function rndInt(a,b) { return Math.floor(rnd(a,b)); }
+function pick(arr)   { return arr[Math.floor(Math.random()*arr.length)]; }
+
+// ── Color palettes ─────────────────────────────────────────────────────────
+const PALETTES = {
+  red: {
+    bases:    ['#6b1a1a','#7a1c1c','#5e1515','#722020','#681818','#7f2222','#601616','#742424','#6e1e1e'],
+    streaks:  ['rgba(160,80,20,', 'rgba(180,90,15,', 'rgba(140,65,10,', 'rgba(170,85,18,'],
+    bloom:    'rgba(210,100,20,',
+    ridgeHi:  'rgba(255,160,160,',
+    ridgeMid: 'rgba(255,120,120,',
+    topGlow:  'rgba(255,150,150,',
+    dentLine: 'rgba(255,100,100,',
+  },
+  blue: {
+    bases:    ['#0d1f3e','#112544','#0b1b38','#0e2244','#0c1e3c','#102642','#0b1c38','#0d2040','#0e1f3a'],
+    streaks:  ['rgba(40,110,220,', 'rgba(30,100,210,', 'rgba(50,125,235,', 'rgba(35,108,218,'],
+    bloom:    'rgba(50,120,240,',
+    ridgeHi:  'rgba(100,180,255,',
+    ridgeMid: 'rgba(70,150,240,',
+    topGlow:  'rgba(90,160,255,',
+    dentLine: 'rgba(60,130,230,',
+  },
+  green: {
+    bases:    ['#0c2a18','#0f301e','#0a2515','#0d2d1a','#0b2716','#0e2f1c','#0a2414','#0c2c18','#0d2a16'],
+    streaks:  ['rgba(30,150,70,', 'rgba(25,140,60,', 'rgba(38,162,82,', 'rgba(28,145,65,'],
+    bloom:    'rgba(35,160,75,',
+    ridgeHi:  'rgba(80,220,110,',
+    ridgeMid: 'rgba(55,185,85,',
+    topGlow:  'rgba(70,210,100,',
+    dentLine: 'rgba(50,175,80,',
+  },
+  grey: {
+    bases:    ['#141414','#1c1c1c','#111111','#191919','#131313','#1e1e1e','#101010','#171717','#151515'],
+    streaks:  ['rgba(185,185,185,', 'rgba(160,160,160,', 'rgba(205,205,205,', 'rgba(172,172,172,'],
+    bloom:    'rgba(200,200,200,',
+    ridgeHi:  'rgba(245,245,245,',
+    ridgeMid: 'rgba(210,210,210,',
+    topGlow:  'rgba(230,230,230,',
+    dentLine: 'rgba(190,190,190,',
+  },
+};
+
+let P = PALETTES.red; // current palette
+
+// Called by Swift to switch palette and rebuild slats
+function setColorPalette(name) {
+  P = PALETTES[name] || PALETTES.red;
+}
+
+// ── Slat canvas builder ────────────────────────────────────────────────────
+function buildSlatCanvas(w, h) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.style.cssText = 'width:100%;height:100%;display:block;';
+  const ctx = c.getContext('2d');
+
+  // Base color
+  ctx.fillStyle = pick(P.bases);
+  ctx.fillRect(0, 0, w, h);
+
+  // Top shadow
+  const topS = ctx.createLinearGradient(0, 0, 0, h*0.35);
+  topS.addColorStop(0, 'rgba(0,0,0,0.32)');
+  topS.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = topS; ctx.fillRect(0,0,w,h);
+
+  // Bottom shadow
+  const botS = ctx.createLinearGradient(0, h*0.55, 0, h);
+  botS.addColorStop(0, 'rgba(0,0,0,0)');
+  botS.addColorStop(1, 'rgba(0,0,0,0.42)');
+  ctx.fillStyle = botS; ctx.fillRect(0,0,w,h);
+
+  // Ridge highlight
+  const ridge = ctx.createLinearGradient(0, 0, 0, h*0.28);
+  ridge.addColorStop(0,   P.ridgeHi  + '0.18)');
+  ridge.addColorStop(0.4, P.ridgeMid + '0.07)');
+  ridge.addColorStop(1,   'rgba(0,0,0,0)');
+  ctx.fillStyle = ridge; ctx.fillRect(0,0,w,h*0.28);
+
+  // Lateral vignette
+  const lat = ctx.createLinearGradient(0,0,w,0);
+  lat.addColorStop(0,   'rgba(0,0,0,0.16)');
+  lat.addColorStop(0.2, P.topGlow + '0.04)');
+  lat.addColorStop(0.8, 'rgba(0,0,0,0.03)');
+  lat.addColorStop(1,   'rgba(0,0,0,0.20)');
+  ctx.fillStyle = lat; ctx.fillRect(0,0,w,h);
+
+  // Random surface variation patches
+  for (let i = 0; i < rndInt(2,6); i++) {
+    const px=rnd(0,w*0.9), py=rnd(0,h*0.85), pw=rnd(w*0.03,w*0.18), ph=rnd(h*0.2,h*0.8);
+    const a = rnd(0.06, 0.22);
+    ctx.fillStyle = Math.random()<0.55 ? `rgba(5,3,3,${a})` : (P.ridgeMid + (a*0.5) + ')');
+    ctx.beginPath(); ctx.roundRect(px,py,pw,ph,1); ctx.fill();
+  }
+
+  // Vertical light streaks
+  for (let i = 0; i < rndInt(1,4); i++) {
+    const rx  = rnd(w*0.04, w*0.96);
+    const rlen= rnd(h*0.4,  h*1.2);
+    const rw  = rnd(1, 4.5);
+    const rc  = pick(P.streaks);
+    const rg  = ctx.createLinearGradient(0,0,0,rlen);
+    rg.addColorStop(0,   rc+'0)');
+    rg.addColorStop(0.1, rc+rnd(0.4,0.75)+')');
+    rg.addColorStop(0.7, rc+rnd(0.2,0.5)+')');
+    rg.addColorStop(1,   rc+'0)');
+    ctx.fillStyle = rg; ctx.fillRect(rx,0,rw,rlen);
+    // Bloom at top of streak
+    const br = rnd(3,9);
+    const bloom = ctx.createRadialGradient(rx+rw/2, br, 0, rx+rw/2, br, br);
+    bloom.addColorStop(0, P.bloom+'0.55)');
+    bloom.addColorStop(1, P.bloom+'0)');
+    ctx.fillStyle = bloom;
+    ctx.beginPath(); ctx.arc(rx+rw/2, br, br, 0, Math.PI*2); ctx.fill();
+  }
+
+  // Horizontal dent lines
+  for (let i = 0; i < rndInt(0,3); i++) {
+    const dx=rnd(w*0.08,w*0.78), dy=rnd(h*0.15,h*0.78), dw=rnd(w*0.06,w*0.26);
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(dx,dy,dw,rnd(1.5,3));
+    ctx.fillStyle = P.dentLine+'0.10)'; ctx.fillRect(dx,dy-1.5,dw,1.5);
+    const dg = ctx.createLinearGradient(dx,dy-4,dx,dy+4);
+    dg.addColorStop(0,   P.dentLine+'0.05)');
+    dg.addColorStop(0.5, 'rgba(0,0,0,0.25)');
+    dg.addColorStop(1,   'rgba(0,0,0,0)');
+    ctx.fillStyle = dg; ctx.fillRect(dx-4,dy-4,dw+8,8);
+  }
+
+  // Grime layer
+  const grimeG = ctx.createLinearGradient(0, h*0.4, 0, h);
+  grimeG.addColorStop(0, 'rgba(3,2,2,0)');
+  grimeG.addColorStop(1, 'rgba(3,2,2,0.25)');
+  ctx.fillStyle = grimeG; ctx.fillRect(0,0,w,h);
+
+  // Film grain
+  const imgData = ctx.getImageData(0,0,w,h);
+  const d = imgData.data;
+  for (let p = 0; p < d.length; p += 4) {
+    const n = (Math.random()-0.5)*22;
+    d[p]   = Math.max(0, Math.min(255, d[p]   + n));
+    d[p+1] = Math.max(0, Math.min(255, d[p+1] + n*0.6));
+    d[p+2] = Math.max(0, Math.min(255, d[p+2] + n*0.6));
+  }
+  ctx.putImageData(imgData,0,0);
+
+  // Bottom edge seam
+  ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(0,h-2,w,2);
+  // Top edge glint
+  ctx.fillStyle = P.topGlow+'0.10)';  ctx.fillRect(0,0,w,1);
+
+  // Left/right vignette edges
+  const lv = ctx.createLinearGradient(0,0,w*0.08,0);
+  lv.addColorStop(0,'rgba(0,0,0,0.25)'); lv.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle = lv; ctx.fillRect(0,0,w*0.08,h);
+  const rv = ctx.createLinearGradient(w*0.92,0,w,0);
+  rv.addColorStop(0,'rgba(0,0,0,0)'); rv.addColorStop(1,'rgba(0,0,0,0.25)');
+  ctx.fillStyle = rv; ctx.fillRect(w*0.92,0,w*0.09,h);
+
+  return c;
+}
+
+// ── Build all slats ────────────────────────────────────────────────────────
+function buildSlats() {
+  const container = document.getElementById('slatsContainer');
+  container.innerHTML = '';
+  const COUNT = 22;
+  const W = window.innerWidth;
+  const availH = window.innerHeight * 0.86;
+  const slatH  = Math.max(8, Math.floor(availH / COUNT));
+  for (let i = 0; i < COUNT; i++) {
+    const wrap = document.createElement('div');
+    wrap.style.cssText = `position:absolute;left:0;right:0;height:${100/COUNT}%;top:${(i/COUNT)*100}%;overflow:hidden;`;
+    wrap.appendChild(buildSlatCanvas(W, slatH));
+    container.appendChild(wrap);
+  }
+}
+
+// ── Dynamic nameboard injection ────────────────────────────────────────────
+function setNameboard(src) {
+  const img = document.querySelector('.nameboard img');
+  if (img) img.src = src;
+}
+
+// ── Animation timing ───────────────────────────────────────────────────────
+const SHUTTER_DURATION  = 3000;
+const NAMEBOARD_DELAY   = 200;
+const NAMEBOARD_FADE    = 600;
+const CLOSE_DELAY       = 100;
+const PARTIAL_DURATION  = 2000;
+
+// ── Main animation: shutter rolls up, nameboard slides out ─────────────────
+function playShutter() {
+  const shutter   = document.getElementById('shutter');
+  const nameboard = document.getElementById('nameboard');
+  shutter.style.transition  = 'none';
+  shutter.style.transform   = 'translateY(0%)';
+  nameboard.style.transition = 'none';
+  nameboard.style.transform  = 'translateY(0%)';
+  nameboard.style.opacity   = '1';
+
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    shutter.style.transition = `transform ${SHUTTER_DURATION}ms cubic-bezier(0.76,0,0.24,1)`;
+    shutter.style.transform  = 'translateY(-100%)';
+
+    setTimeout(() => {
+      nameboard.style.transition = `transform ${NAMEBOARD_FADE}ms cubic-bezier(0.76,0,0.24,1)`;
+      nameboard.style.transform  = 'translateY(-100%)';
+
+      setTimeout(() => {
+        if (window.webkit?.messageHandlers?.animationDone) {
+          window.webkit.messageHandlers.animationDone.postMessage('done');
+        }
+      }, NAMEBOARD_FADE + CLOSE_DELAY);
+    }, SHUTTER_DURATION + NAMEBOARD_DELAY);
+  }));
+}
+
+function triggerOpen() { playShutter(); }
+
+// ── Partial close ──────────────────────────────────────────────────────────
+function partialClose(percent) {
+  const shutter   = document.getElementById('shutter');
+  const nameboard = document.getElementById('nameboard');
+  nameboard.style.transition = 'none';
+  nameboard.style.transform  = 'translateY(-100%)';
+  nameboard.style.opacity    = '0';
+  shutter.style.transition   = 'none';
+  shutter.style.transform    = 'translateY(-100%)';
+  void shutter.offsetHeight;
+  const target = -(100 - percent);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    shutter.style.transition = `transform ${PARTIAL_DURATION}ms cubic-bezier(0.22,1,0.36,1)`;
+    shutter.style.transform  = `translateY(${target}%)`;
+  }));
+}
+
+function partialOpen() {
+  const shutter = document.getElementById('shutter');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    shutter.style.transition = `transform ${PARTIAL_DURATION}ms cubic-bezier(0.76,0,0.24,1)`;
+    shutter.style.transform  = 'translateY(-100%)';
+    setTimeout(() => {
+      if (window.webkit?.messageHandlers?.animationDone) {
+        window.webkit.messageHandlers.animationDone.postMessage('done');
+      }
+    }, PARTIAL_DURATION + CLOSE_DELAY);
+  }));
+}
+
+function fullClose() {
+  const shutter = document.getElementById('shutter');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    shutter.style.transition = `transform ${PARTIAL_DURATION}ms cubic-bezier(0.22,1,0.36,1)`;
+    shutter.style.transform  = 'translateY(0%)';
+    setTimeout(() => {
+      if (window.webkit?.messageHandlers?.animationDone) {
+        window.webkit.messageHandlers.animationDone.postMessage('fullyClosed');
+      }
+    }, PARTIAL_DURATION + CLOSE_DELAY);
+  }));
+}
+
+// Init
+buildSlats();
+
+window.addEventListener('load', () => {
+  if (!window.__suppressAutoPlay) setTimeout(playShutter, 300);
+});
+</script>
+</body>
+</html>
